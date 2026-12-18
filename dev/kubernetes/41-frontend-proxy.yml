@@ -89,7 +89,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: openslides.example.com
+    - host: openslides.lsgserver.net
       http:
         paths:
           - path: /
