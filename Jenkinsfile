@@ -53,6 +53,10 @@ pipeline {
                     for service in $SERVICES; do
                         ./dev/docker/build.sh -D "$REGISTRY" -t "$SERVICE_TAG" "$service"
                         docker push "$REGISTRY/openslides-$service:$SERVICE_TAG"
+                        # also push the same image as latest so the
+                        # Kubernetes manifests can reference :latest
+                        docker tag "$REGISTRY/openslides-$service:$SERVICE_TAG" "$REGISTRY/openslides-$service:latest"
+                        docker push "$REGISTRY/openslides-$service:latest"
                     done
                     '''
                 }
