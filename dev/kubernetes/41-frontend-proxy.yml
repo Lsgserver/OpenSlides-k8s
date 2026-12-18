@@ -32,6 +32,7 @@ spec:
         component: proxy
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false
       containers:
         - name: proxy
           image: docker.lsgserver.dev/openslides-proxy:latest

@@ -32,6 +32,7 @@ spec:
         component: client
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false
       containers:
         - name: client
           image: docker.lsgserver.dev/openslides-client:latest

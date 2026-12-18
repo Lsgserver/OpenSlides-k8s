@@ -31,6 +31,7 @@ spec:
         component: projector
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false
       containers:
         - name: projector
           image: docker.lsgserver.dev/openslides-projector:latest

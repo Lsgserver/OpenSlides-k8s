@@ -31,6 +31,7 @@ spec:
         component: autoupdate
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false
       containers:
         - name: autoupdate
           image: docker.lsgserver.dev/openslides-autoupdate:latest
