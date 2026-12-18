@@ -26,7 +26,7 @@ pipeline {
         stage('Build & Push Deploy Image') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'registry-credentials',
+                    credentialsId: 'registry-auth',
                     usernameVariable: 'REG_USER',
                     passwordVariable: 'REG_PASS'
                 )]) {
@@ -44,7 +44,7 @@ pipeline {
             when { expression { params.BUILD_SERVICES } }
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'registry-credentials',
+                    credentialsId: 'registry-auth',
                     usernameVariable: 'REG_USER',
                     passwordVariable: 'REG_PASS'
                 )]) {
