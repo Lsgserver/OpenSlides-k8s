@@ -73,7 +73,7 @@ pipeline {
         }
         always {
             sh 'docker logout "$REGISTRY" || true'
-            cleanWs()
+            deleteDir()
         }
     }
 }
