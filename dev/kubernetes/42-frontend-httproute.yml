@@ -1,0 +1,25 @@
+# HTTPRoute attaching OpenSlides to the shared Cilium Gateway
+# (system-other/cilium-shared). The corresponding HTTPS listener
+# `openslides-https` with the openslides-tls certificate must be added
+# to the gateway manually (the gateway is managed outside this repo).
+# Traffic: HAProxy :443 -> gateway (192.168.1.202) -> this route -> proxy:8000
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: openslides
+  namespace: openslides
+spec:
+  parentRefs:
+    - name: cilium-shared
+      namespace: system-other
+      sectionName: openslides-https
+  hostnames:
+    - openslides.lsgserver.net
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: proxy
+          port: 8000
