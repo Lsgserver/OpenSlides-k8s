@@ -30,6 +30,7 @@ spec:
         app: openslides
         component: projector
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: projector
           image: docker.lsgserver.dev/openslides-projector:latest
@@ -41,7 +42,7 @@ spec:
               containerPort: 9051
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:

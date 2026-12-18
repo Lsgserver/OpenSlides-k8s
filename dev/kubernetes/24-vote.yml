@@ -30,6 +30,7 @@ spec:
         app: openslides
         component: vote
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: vote
           image: docker.lsgserver.dev/openslides-vote:latest
@@ -41,7 +42,7 @@ spec:
               containerPort: 9013
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:

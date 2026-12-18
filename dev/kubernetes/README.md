@@ -19,7 +19,7 @@ To generate random values run:
 openssl rand -base64 32
 ```
 
-All secrets are provided to the containers as files under `/run/secrets`, the
+All secrets are provided to the containers as files under `/etc/secrets`, the
 same mechanism the Docker setup uses (`*_FILE` environment variables).
 
 ## Configuration

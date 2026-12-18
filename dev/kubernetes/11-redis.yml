@@ -30,6 +30,7 @@ spec:
         app: openslides
         component: redis
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: redis
           image: redis:alpine

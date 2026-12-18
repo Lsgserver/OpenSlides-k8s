@@ -32,6 +32,7 @@ spec:
         app: openslides
         component: postgres
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: postgres
           image: postgres:17.10
@@ -41,7 +42,7 @@ spec:
             - name: POSTGRES_USER
               value: openslides
             - name: POSTGRES_PASSWORD_FILE
-              value: /run/secrets/postgres_password
+              value: /etc/secrets/postgres_password
           ports:
             - name: postgres
               containerPort: 5432
@@ -49,7 +50,7 @@ spec:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             exec:

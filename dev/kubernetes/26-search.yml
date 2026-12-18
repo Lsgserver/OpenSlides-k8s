@@ -30,6 +30,7 @@ spec:
         app: openslides
         component: search
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: search
           image: docker.lsgserver.dev/openslides-search:latest
@@ -41,7 +42,7 @@ spec:
               containerPort: 9050
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:

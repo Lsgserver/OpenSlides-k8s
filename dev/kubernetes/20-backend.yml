@@ -30,6 +30,7 @@ spec:
         app: openslides
         component: backend-action
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: backend-action
           image: docker.lsgserver.dev/openslides-backend:latest
@@ -44,7 +45,7 @@ spec:
               containerPort: 9002
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:
@@ -101,6 +102,7 @@ spec:
         app: openslides
         component: backend-presenter
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: backend-presenter
           image: docker.lsgserver.dev/openslides-backend:latest
@@ -115,7 +117,7 @@ spec:
               containerPort: 9003
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:
@@ -170,6 +172,7 @@ spec:
         app: openslides
         component: backend-manage
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: backend-manage
           image: docker.lsgserver.dev/openslides-backend:latest
@@ -186,7 +189,7 @@ spec:
               containerPort: 9002
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:

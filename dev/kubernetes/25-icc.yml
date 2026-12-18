@@ -30,6 +30,7 @@ spec:
         app: openslides
         component: icc
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: icc
           image: docker.lsgserver.dev/openslides-icc:latest
@@ -41,7 +42,7 @@ spec:
               containerPort: 9007
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:

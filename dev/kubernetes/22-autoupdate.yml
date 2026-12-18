@@ -30,6 +30,7 @@ spec:
         app: openslides
         component: autoupdate
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: autoupdate
           image: docker.lsgserver.dev/openslides-autoupdate:latest
@@ -41,7 +42,7 @@ spec:
               containerPort: 9012
           volumeMounts:
             - name: secrets
-              mountPath: /run/secrets
+              mountPath: /etc/secrets
               readOnly: true
           readinessProbe:
             tcpSocket:
