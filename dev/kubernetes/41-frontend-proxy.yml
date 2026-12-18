@@ -86,6 +86,8 @@ metadata:
   annotations:
     # keep websocket connections (autoupdate) alive
     ingress.cilium.io/websocket-timeout: "3600"
+    # cert-manager issues the openslides.lsgserver.net certificate via DNS-01
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   ingressClassName: cilium
   tls:
