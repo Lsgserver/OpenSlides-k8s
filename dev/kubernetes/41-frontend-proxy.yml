@@ -103,4 +103,4 @@ spec:
               service:
                 name: proxy
                 port:
-                  number: 8000
+                  number: 443
