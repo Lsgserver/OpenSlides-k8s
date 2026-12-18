@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        REGISTRY        = 'ghcr.io/lsgserver'      // eigene Registry eintragen
+        REGISTRY        = 'registry'      // eigene Registry eintragen
         IMAGE_NAME      = "${REGISTRY}/openslides-k8s-installer"
         IMAGE_TAG       = "1.0.${env.BUILD_NUMBER}"
         SERVICE_TAG     = "4.3.${env.BUILD_NUMBER}"
