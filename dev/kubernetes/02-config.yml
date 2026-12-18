@@ -7,6 +7,10 @@ data:
   ACTION_HOST: "backend-action"
   ACTION_PORT: "9002"
   AUTH_COOKIE_KEY_FILE: "/etc/secrets/auth_cookie_key"
+  # Explicit values: Kubernetes injects service-link env vars (CLIENT_PORT="tcp://..."),
+  # which would break the proxy's backend URL generation
+  CLIENT_HOST: "client"
+  CLIENT_PORT: "9001"
   AUTH_HOST: "auth"
   AUTH_PORT: "9004"
   AUTH_TOKEN_KEY_FILE: "/etc/secrets/auth_token_key"
