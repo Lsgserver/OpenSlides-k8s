@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: autoupdate
-          image: ghcr.io/openslides/openslides/openslides-autoupdate:latest
+          image: docker.lsgserver.dev/openslides-autoupdate:latest
           envFrom:
             - configMapRef:
                 name: openslides-config

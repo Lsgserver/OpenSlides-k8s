@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: icc
-          image: ghcr.io/openslides/openslides/openslides-icc:latest
+          image: docker.lsgserver.dev/openslides-icc:latest
           envFrom:
             - configMapRef:
                 name: openslides-config

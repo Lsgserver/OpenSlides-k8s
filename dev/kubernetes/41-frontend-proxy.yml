@@ -33,7 +33,7 @@ spec:
     spec:
       containers:
         - name: proxy
-          image: ghcr.io/openslides/openslides/openslides-proxy:latest
+          image: docker.lsgserver.dev/openslides-proxy:latest
           envFrom:
             - configMapRef:
                 name: openslides-config

@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: vote
-          image: ghcr.io/openslides/openslides/openslides-vote:latest
+          image: docker.lsgserver.dev/openslides-vote:latest
           envFrom:
             - configMapRef:
                 name: openslides-config

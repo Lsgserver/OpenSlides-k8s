@@ -33,7 +33,7 @@ spec:
     spec:
       containers:
         - name: client
-          image: ghcr.io/openslides/openslides/openslides-client:latest
+          image: docker.lsgserver.dev/openslides-client:latest
           envFrom:
             - configMapRef:
                 name: openslides-config

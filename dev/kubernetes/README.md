@@ -27,7 +27,7 @@ same mechanism the Docker setup uses (`*_FILE` environment variables).
 - `02-config.yml` contains the shared environment for all services. It matches
   the default environment of the Docker setup, adjusted for the service names
   used here (`backend-action`, `backend-presenter`, ...).
-- Images default to `ghcr.io/openslides/openslides/*:latest`. Pin a version tag
+- Images default to `docker.lsgserver.dev/openslides-*:latest`. Pin a version tag
   (e.g. `4.3.8`) for production use.
 - The ingress in `29-proxy.yml` uses the example host
   `openslides.example.com` and `ingressClassName: nginx`. Adjust both to your
@@ -104,7 +104,7 @@ The `Jenkinsfile` in the repository root **only builds and pushes images**:
 - a deploy image (`Dockerfile`) containing these manifests and `kubectl`, and
 - all OpenSlides service images from the git submodules via
   `dev/docker/build.sh` (tag `openslides-<service>`, e.g.
-  `ghcr.io/lsgserver/openslides-proxy:4.3.<build>`).
+  `docker.lsgserver.dev/openslides-proxy:4.3.<build>`).
 
 The Jenkins node needs no cluster access. Deployment is handled by **ArgoCD**
 via `argocd/application.yml` in the repository root: it deploys this

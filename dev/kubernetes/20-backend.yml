@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: backend-action
-          image: ghcr.io/openslides/openslides/openslides-backend:latest
+          image: docker.lsgserver.dev/openslides-backend:latest
           envFrom:
             - configMapRef:
                 name: openslides-config
@@ -103,7 +103,7 @@ spec:
     spec:
       containers:
         - name: backend-presenter
-          image: ghcr.io/openslides/openslides/openslides-backend:latest
+          image: docker.lsgserver.dev/openslides-backend:latest
           envFrom:
             - configMapRef:
                 name: openslides-config
@@ -172,7 +172,7 @@ spec:
     spec:
       containers:
         - name: backend-manage
-          image: ghcr.io/openslides/openslides/openslides-backend:latest
+          image: docker.lsgserver.dev/openslides-backend:latest
           envFrom:
             - configMapRef:
                 name: openslides-config

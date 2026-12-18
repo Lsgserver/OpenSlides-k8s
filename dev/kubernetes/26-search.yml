@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: search
-          image: ghcr.io/openslides/openslides/openslides-search:latest
+          image: docker.lsgserver.dev/openslides-search:latest
           envFrom:
             - configMapRef:
                 name: openslides-config

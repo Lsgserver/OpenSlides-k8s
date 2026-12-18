@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        REGISTRY        = 'registry:32394'      // eigene Registry eintragen
+        REGISTRY        = 'docker.lsgserver.dev'      // eigene Registry eintragen
         IMAGE_NAME      = "${REGISTRY}/openslides-k8s-installer"
         IMAGE_TAG       = "1.0.${env.BUILD_NUMBER}"
         SERVICE_TAG     = "4.3.${env.BUILD_NUMBER}"
@@ -26,7 +26,7 @@ pipeline {
         stage('Build & Push Deploy Image') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'registry-auth',
+                    credentialsId: 'registry-credentials',
                     usernameVariable: 'REG_USER',
                     passwordVariable: 'REG_PASS'
                 )]) {
@@ -44,7 +44,7 @@ pipeline {
             when { expression { params.BUILD_SERVICES } }
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'registry-auth',
+                    credentialsId: 'registry-credentials',
                     usernameVariable: 'REG_USER',
                     passwordVariable: 'REG_PASS'
                 )]) {

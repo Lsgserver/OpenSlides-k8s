@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: auth
-          image: ghcr.io/openslides/openslides/openslides-auth:latest
+          image: docker.lsgserver.dev/openslides-auth:latest
           envFrom:
             - configMapRef:
                 name: openslides-config
