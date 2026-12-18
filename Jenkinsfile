@@ -11,7 +11,7 @@ pipeline {
         IMAGE_NAME      = "${REGISTRY}/openslides-k8s-installer"
         IMAGE_TAG       = "1.0.${env.BUILD_NUMBER}"
         SERVICE_TAG     = "4.3.${env.BUILD_NUMBER}"
-        SERVICES        = 'proxy client backend auth media vote icc search projector'
+        SERVICES        = 'proxy client backend autoupdate auth media vote icc search projector'
     }
 
     stages {
