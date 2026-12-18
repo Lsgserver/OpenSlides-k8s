@@ -11,7 +11,7 @@ spec:
     component: proxy
   ports:
     - name: http
-      port: 8000
+      port: 443
       targetPort: 8000
 ---
 apiVersion: apps/v1
