@@ -7,7 +7,7 @@ in-cluster PostgreSQL database. The setup mirrors the production
 
 ## Prerequisites
 
-- A Kubernetes cluster (>= 1.28) with an ingress controller (e.g. ingress-nginx)
+- A Kubernetes cluster (>= 1.28) with an ingress controller (e.g. Cilium Ingress Controller)
 - `kubectl` configured for that cluster
 
 ## Secrets

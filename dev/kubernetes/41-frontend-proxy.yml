@@ -84,10 +84,10 @@ metadata:
   name: openslides
   namespace: openslides
   annotations:
-    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
-    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    # keep websocket connections (autoupdate) alive
+    ingress.cilium.io/websocket-timeout: "3600"
 spec:
-  ingressClassName: nginx
+  ingressClassName: cilium
   rules:
     - host: openslides.lsgserver.net
       http:
