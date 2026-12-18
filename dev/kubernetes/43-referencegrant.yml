@@ -1,0 +1,17 @@
+# Allows the shared Cilium Gateway (system-other) to reference the
+# openslides-tls certificate secret in this namespace. Required by the
+# Gateway API for cross-namespace certificateRefs in TLS listeners.
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow-cilium-shared-gateway-tls
+  namespace: openslides
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      namespace: system-other
+  to:
+    - group: ""
+      kind: Secret
+      name: openslides-tls
