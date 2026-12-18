@@ -88,6 +88,10 @@ metadata:
     ingress.cilium.io/websocket-timeout: "3600"
 spec:
   ingressClassName: cilium
+  tls:
+    - hosts:
+        - openslides.lsgserver.net
+      secretName: openslides-tls
   rules:
     - host: openslides.lsgserver.net
       http:
