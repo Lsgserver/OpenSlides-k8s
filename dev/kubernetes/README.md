@@ -30,7 +30,7 @@ same mechanism the Docker setup uses (`*_FILE` environment variables).
 - Images default to `docker.lsgserver.dev/openslides-*:latest`. Pin a version tag
   (e.g. `4.3.8`) for production use.
 - The ingress in `29-proxy.yml` uses the example host
-  `openslides.example.com` and `ingressClassName: nginx`. Adjust both to your
+  `openslides.example.com` and `ingressClassName: cilium`. Adjust the host to your
   environment. The proxy serves plain HTTP; TLS should be terminated at the
   ingress.
 
